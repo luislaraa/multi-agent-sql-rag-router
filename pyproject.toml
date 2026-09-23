@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-sql-rag-router"
+version = "0.1.0"
+description = "LangGraph supervisor that routes questions to a guarded SQL analyst, a RAG document agent or a support agent with human-in-the-loop approval."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Luis Lara" }]
+dependencies = [
+    "langgraph>=1.0,<2",
+    "langchain-core>=1.0,<2",
+    "langchain-google-genai>=4.0",
+    "sqlglot>=25",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+anthropic = ["langchain-anthropic>=1.0"]
+chroma = ["langchain-chroma>=0.2"]
+persist = ["langgraph-checkpoint-sqlite>=2.0"]
+dev = ["pytest>=8", "ruff>=0.8", "langgraph-checkpoint-sqlite>=2.0"]
+
+[project.scripts]
+sqlrag = "sql_rag_router.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["B905"]  # zip(strict=) is noise for same-length sequences here

@@ -1,0 +1,29 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated data (recreate with `sqlrag seed`)
+*.db
+*.sqlite
+*.sqlite3
+.chroma/
+chroma_index/
+eval/results/*.json
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
